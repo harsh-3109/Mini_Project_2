@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · RankedFeed Studio</title>
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/feed.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="dashboard">
+
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+
+      <main class="page">
+        <section class="welcome">
+          <h1 id="welcome-title">Welcome back</h1>
+          <p id="welcome-subtitle">Loading your activity…</p>
+          <div class="row">
+            <a class="btn btn-primary" href="feed.html">Open feed</a>
+            <a class="btn btn-outline" href="algorithm-studio.html">Open Algorithm Studio</a>
+          </div>
+        </section>
+
+        <section class="stat-grid" id="dash-stats" aria-label="Your statistics">
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </section>
+
+        <div class="dash-grid">
+          <div class="stack">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Your recent posts</h2>
+                  <p>Newest first, with the recommendation score each one currently has.</p>
+                </div>
+                <a class="btn btn-ghost btn-sm" href="feed.html">New post</a>
+              </div>
+              <div id="recent-posts"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Top picks for you</h2>
+                  <p>Ranked with your saved weights: <span id="weights-inline">—</span></p>
+                </div>
+                <a class="btn btn-ghost btn-sm" href="feed.html">See all</a>
+              </div>
+              <div id="top-picks"></div>
+            </section>
+          </div>
+
+          <div class="stack">
+            <section class="card">
+              <div class="card-head">
+                <h2>Ranking weights</h2>
+                <a class="btn btn-ghost btn-sm" href="algorithm-studio.html">Tune</a>
+              </div>
+              <div class="weight-mini" id="weights-mini"></div>
+              <div class="card-foot">
+                <p class="tiny muted">Final score = R × recency + E × engagement + A × affinity. Change the sliders in Algorithm Studio to see the order change.</p>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>Jump to</h2>
+              </div>
+              <div class="quick-grid">
+                <a class="quick-link" href="feed.html">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/></svg>
+                  Feed <small>Posts, likes, comments</small>
+                </a>
+                <a class="quick-link" href="algorithm-studio.html">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6M14 7h6M4 17h10M18 17h2"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg>
+                  Algorithm Studio <small>Sliders and score breakdown</small>
+                </a>
+                <a class="quick-link" href="analytics.html">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 20v-7M11 20V6M16 20v-10M21 20V9"/></svg>
+                  Analytics <small>Real database numbers</small>
+                </a>
+                <a class="quick-link" href="profile.html">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+                  Profile <small>Bio and your posts</small>
+                </a>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>People to follow</h2>
+              </div>
+              <div id="suggested-people" class="stack"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <nav class="mobile-nav" id="app-mobile-nav" aria-label="Mobile navigation"></nav>
+    </div>
+  </div>
+
+  <div id="toast-host" class="toast-host"></div>
+
+  <script src="js/vendor/firebase-app-compat.js"></script>
+  <script src="js/vendor/firebase-auth-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/ranking-core.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

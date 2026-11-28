@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Local SQLite database (recreate it with: npm run db:init)
+database/project.db
+database/project.db-shm
+database/project.db-wal
+database/*.db
+
+# Firebase Admin service account key — NEVER commit this file
+server/serviceAccountKey.json
+**/serviceAccountKey.json
+
+# Environment variables and secrets
+.env
+.env.local
+database/.demo-secret
+
+# Logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · RankedFeed Studio</title>
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="login">
+
+  <div class="auth-shell">
+    <aside class="auth-brand-panel">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">R</span>
+        <span class="brand-text"><b>RankedFeed</b><span>Studio</span></span>
+      </a>
+
+      <div class="auth-pitch">
+        <h2>A feed you can actually explain.</h2>
+        <p>Every post in this project gets a score from three signals: Recency, Engagement and Affinity. Sign in, move the sliders, and the whole feed re-ranks in front of you.</p>
+      </div>
+
+      <div class="auth-features">
+        <div class="auth-feature">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.6L18.5 9l-4.8 1.6L12 15l-1.7-4.4L5.5 9l4.8-1.4z"/></svg>
+          <span>Transparent score breakdown for every post</span>
+        </div>
+        <div class="auth-feature">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6M14 7h6M4 17h10M18 17h2"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg>
+          <span>Live weight sliders saved to your account</span>
+        </div>
+        <div class="auth-feature">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 20v-7M11 20V6M16 20v-10M21 20V9"/></svg>
+          <span>Analytics built from real SQLite data</span>
+        </div>
+      </div>
+
+      <div class="auth-demo-card">
+        <b>College mini project</b>
+        HTML, CSS and vanilla JavaScript on the frontend, a small Node.js <code>http</code> server, SQLite for data and Firebase for authentication. No frameworks hiding the logic.
+      </div>
+    </aside>
+
+    <main class="auth-form-panel">
+      <div style="width:100%;max-width:430px">
+        <div class="setup-banner" id="firebase-setup-banner">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+          <span>
+            <b>Firebase is not configured yet</b>
+            Demo mode is active so the project still works. Add your project keys in
+            <code>js/firebase-config.js</code> (see README) for real email/password accounts.
+          </span>
+        </div>
+
+        <div class="auth-card">
+          <h1>Welcome back</h1>
+          <p class="subtitle">Sign in to open your ranked feed.</p>
+
+          <div class="form-error" id="login-error"></div>
+          <div class="form-notice" id="login-notice"></div>
+
+          <form id="login-form" novalidate>
+            <div class="field">
+              <label for="email">Email</label>
+              <input class="input" type="email" id="email" name="email" autocomplete="email" placeholder="you@college.edu" required>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="input-wrap">
+                <input class="input" type="password" id="password" name="password" autocomplete="current-password" placeholder="Your password" required>
+                <button type="button" data-toggle-password="password" aria-label="Show password">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="auth-links">
+              <button type="button" class="link-btn" id="forgot-link">Forgot password?</button>
+            </div>
+
+            <div id="reset-box" hidden style="background:var(--surface-2);border:1px dashed var(--border-strong);border-radius:14px;padding:14px;margin-bottom:14px">
+              <form id="reset-form">
+                <div class="field" style="margin-bottom:8px">
+                  <label for="reset-email">Send a reset link to</label>
+                  <input class="input" type="email" id="reset-email" name="reset-email" placeholder="you@college.edu">
+                </div>
+                <button class="btn btn-outline btn-sm" type="submit">Send reset email</button>
+                <p class="hint" id="reset-message" style="margin-top:8px"></p>
+              </form>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="login-submit" type="submit">Sign in</button>
+          </form>
+
+          <p class="auth-alt">New here? <a href="register.html">Create an account</a></p>
+
+          <div class="demo-panel" id="demo-panel" hidden>
+            <h3>Demo mode</h3>
+            <p>No Firebase project yet, so open one of the local sample accounts. These are clearly-labelled demo users stored in SQLite — there are no passwords involved.</p>
+            <div class="field" style="margin-bottom:10px">
+              <label for="demo-username">Demo username</label>
+              <input class="input" id="demo-username" name="demo-username" value="priya.codes" autocomplete="off">
+            </div>
+            <button class="btn btn-outline btn-block" id="demo-submit" type="button">Continue in demo mode</button>
+            <div class="demo-chips" style="margin-top:10px">
+              <button class="demo-chip" type="button" data-demo-user="priya.codes">priya.codes</button>
+              <button class="demo-chip" type="button" data-demo-user="arjunbuilds">arjunbuilds</button>
+              <button class="demo-chip" type="button" data-demo-user="sara.designs">sara.designs</button>
+              <button class="demo-chip" type="button" data-demo-user="devops.dev">devops.dev</button>
+              <button class="demo-chip" type="button" data-demo-user="neha.notes">neha.notes</button>
+            </div>
+          </div>
+
+          <div class="auth-note">
+            Passwords are handled by Firebase Authentication and never stored in this project's SQLite database.
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/vendor/firebase-app-compat.js"></script>
+  <script src="js/vendor/firebase-auth-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

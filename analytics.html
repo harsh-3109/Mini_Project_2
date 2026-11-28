@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analytics · RankedFeed Studio</title>
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/feed.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="analytics">
+
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Analytics</p>
+            <h1>What the database says</h1>
+            <p>Every number on this page is calculated from the SQLite tables — posts, likes, comments, follows, saved posts and algorithm settings.</p>
+          </div>
+          <a class="btn btn-outline" href="algorithm-studio.html">Tune ranking</a>
+        </div>
+
+        <section class="stat-grid" id="analytics-stats" aria-label="Overall statistics">
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </section>
+
+        <div class="analytics-grid">
+          <div class="stack">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Most popular posts</h2>
+                  <p>Ordered by the number of likes stored in the likes table.</p>
+                </div>
+              </div>
+              <div id="popular-posts" class="stack"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Highest engagement posts</h2>
+                  <p>Points = likes + 2 × comments + 3 × shares.</p>
+                </div>
+              </div>
+              <div id="engagement-posts" class="stack"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Ranking distribution</h2>
+                  <p>How many posts fall into each final-score range, using your saved weights.</p>
+                </div>
+              </div>
+              <div class="dist" id="distribution"></div>
+              <div class="card-foot">
+                <p class="tiny muted" id="distribution-note"></p>
+              </div>
+            </section>
+          </div>
+
+          <div class="stack">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Your account</h2>
+                  <p>Only rows that belong to you.</p>
+                </div>
+              </div>
+              <div id="my-stats" class="weight-mini"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Top posts by score</h2>
+                  <p>Final recommendation score with your current weights.</p>
+                </div>
+              </div>
+              <div id="score-chart">
+                <div class="skeleton skeleton-card" style="height:180px"></div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Order comparison</h2>
+                  <p>The same posts under three different rules.</p>
+                </div>
+              </div>
+              <div class="compare-grid" id="comparison"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Your affinity leaders</h2>
+                  <p>Authors you interacted with most.</p>
+                </div>
+              </div>
+              <div id="affinity-list" class="stack"></div>
+            </section>
+
+            <section class="card card-tight">
+              <p class="tiny muted" id="sample-note"></p>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <nav class="mobile-nav" id="app-mobile-nav" aria-label="Mobile navigation"></nav>
+    </div>
+  </div>
+
+  <div id="toast-host" class="toast-host"></div>
+
+  <script src="js/vendor/firebase-app-compat.js"></script>
+  <script src="js/vendor/firebase-auth-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/ranking-core.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ranking-chart.bundle.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

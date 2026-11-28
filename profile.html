@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile · RankedFeed Studio</title>
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/feed.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="profile">
+
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+
+      <main class="page">
+        <section class="profile-hero" id="profile-hero">
+          <div class="profile-cover"></div>
+          <div class="profile-body">
+            <div class="profile-top">
+              <div id="profile-avatar"><span class="skeleton" style="display:block;width:104px;height:104px;border-radius:30px"></span></div>
+              <div class="profile-actions" id="profile-actions"></div>
+            </div>
+            <div class="profile-info">
+              <h1 id="profile-name">Loading…</h1>
+              <p class="username" id="profile-username"></p>
+              <p class="bio" id="profile-bio"></p>
+              <div class="profile-stats" id="profile-stats"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="edit-panel" hidden>
+          <div class="card-head">
+            <div>
+              <h2>Edit profile</h2>
+              <p>Saved to the <code>users</code> table in SQLite. Your email stays as it is in Firebase.</p>
+            </div>
+          </div>
+          <form id="edit-form" novalidate>
+            <div class="edit-grid">
+              <div class="field">
+                <label for="edit-name">Full name</label>
+                <input class="input" id="edit-name" name="full_name" maxlength="60" autocomplete="name" required>
+                <span class="field-error" data-error-for="full_name"></span>
+              </div>
+              <div class="field">
+                <label for="edit-username">Username</label>
+                <input class="input" id="edit-username" name="username" maxlength="24" autocomplete="username" required>
+                <span class="hint">Letters, numbers, dots and underscores.</span>
+                <span class="field-error" data-error-for="username"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="edit-image">Profile image URL (optional)</label>
+              <input class="input" id="edit-image" name="profile_image" placeholder="https://example.com/photo.jpg" maxlength="500">
+              <span class="hint">Leave empty to use your initials.</span>
+            </div>
+            <div class="field">
+              <label for="edit-bio">Bio</label>
+              <textarea class="textarea" id="edit-bio" name="bio" maxlength="240" rows="3" placeholder="A line or two about you."></textarea>
+              <span class="hint"><span id="bio-count">0</span> / 240 characters</span>
+            </div>
+            <div class="row" style="justify-content:flex-end">
+              <button class="btn btn-ghost" type="button" id="cancel-edit">Cancel</button>
+              <button class="btn btn-primary" type="submit" id="save-profile">Save changes</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="toolbar">
+          <h2 style="font-size:1.02rem" id="posts-title">Posts</h2>
+          <span class="badge" id="profile-post-count"></span>
+        </div>
+
+        <div id="profile-posts" class="stack">
+          <div class="skeleton skeleton-card" style="height:120px"></div>
+        </div>
+      </main>
+
+      <nav class="mobile-nav" id="app-mobile-nav" aria-label="Mobile navigation"></nav>
+    </div>
+  </div>
+
+  <div id="toast-host" class="toast-host"></div>
+
+  <script src="js/vendor/firebase-app-compat.js"></script>
+  <script src="js/vendor/firebase-auth-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/ranking-core.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

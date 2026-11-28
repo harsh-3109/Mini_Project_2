@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RankedFeed Studio · Recommendation-Ranked Social Feed</title>
+  <meta name="description" content="A college mini project that ranks a social feed with Recency, Engagement and Affinity signals.">
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="landing">
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">R</span>
+      <span class="brand-text"><b>RankedFeed</b><span>Studio</span></span>
+    </a>
+    <nav class="site-nav">
+      <a class="optional" href="#signals">The algorithm</a>
+      <a class="optional" href="#how">How it works</a>
+      <a href="login.html">Sign in</a>
+      <a class="btn btn-primary btn-sm" href="register.html">Create account</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">College mini project · Node.js + SQLite + Firebase</p>
+      <h1>See exactly <em>why</em> a post ranks where it does.</h1>
+      <p class="lead">
+        RankedFeed Studio is a small social feed with a transparent recommendation
+        algorithm. Three signals — Recency, Engagement and Affinity — are combined
+        into one score. Move the weight sliders and watch the whole feed re-rank
+        instantly, with the full score breakdown for every post.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="register.html">Create your account</a>
+        <a class="btn btn-outline" href="login.html">Sign in</a>
+      </div>
+      <p class="fineprint">Educational project. This is our own simple ranking model, not Instagram's algorithm.</p>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-mini-post">
+          <span class="avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">PS</span>
+          <div class="lines">
+            <div class="hero-line" style="width:55%"></div>
+            <div class="hero-line w70"></div>
+            <div class="hero-line w45"></div>
+          </div>
+          <span class="hero-score">88.9</span>
+        </div>
+        <div class="hero-signals">
+          <div class="hero-signal"><small>Recency</small><b>100.0</b></div>
+          <div class="hero-signal"><small>Engagement</small><b>94.9</b></div>
+          <div class="hero-signal"><small>Affinity</small><b>63.0</b></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="spread" style="margin-bottom:10px">
+          <strong style="font-size:.82rem">Ranking weights</strong>
+          <span class="badge">live</span>
+        </div>
+        <div class="weight-mini">
+          <div class="weight-mini-row"><span>Recency</span><div class="weight-track"><div class="weight-fill" style="width:40%"></div></div><b>40%</b></div>
+          <div class="weight-mini-row"><span>Engagement</span><div class="weight-track"><div class="weight-fill blue" style="width:35%"></div></div><b>35%</b></div>
+          <div class="weight-mini-row"><span>Affinity</span><div class="weight-track"><div class="weight-fill violet" style="width:25%"></div></div><b>25%</b></div>
+        </div>
+      </div>
+      <div class="hero-float">
+        <span>Sample post score</span><b>88.98</b>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="signals">
+    <div class="section-head">
+      <p class="eyebrow">The three signals</p>
+      <h2>One score, built from three understandable parts</h2>
+      <p>Each signal is normalised to 0–100, multiplied by its weight, and added together. Nothing is a black box.</p>
+    </div>
+
+    <div class="signal-grid">
+      <article class="signal-card">
+        <span class="badge badge-blue">1 · Recency</span>
+        <h3>How fresh is the post?</h3>
+        <p>A new post starts at 100 points. Every 24 hours it halves, so the feed gently moves on from older posts.</p>
+        <div class="formula">R = 100 × 2<sup>(−t / H)</sup> &nbsp; H = 24h</div>
+      </article>
+
+      <article class="signal-card">
+        <span class="badge" style="background:#fef4e6;color:#b45309">2 · Engagement</span>
+        <h3>How much reaction did it get?</h3>
+        <p>Likes, comments and shares become points. A logarithm keeps one viral post from flattening everything else.</p>
+        <div class="formula">E = 100 × log(1+p) / log(1+max) &nbsp; p = L + 2C + 3S</div>
+      </article>
+
+      <article class="signal-card">
+        <span class="badge" style="background:#f3ecff;color:#7c3aed">3 · Affinity</span>
+        <h3>How close are you to the author?</h3>
+        <p>Following someone, liking, commenting on and saving their posts all add affinity points.</p>
+        <div class="formula">A = follow 40 + likes 20 + comments 20 + saves 20</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2>Four steps from a post to a ranked feed</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <b>Create an account</b>
+        <p>Register with Firebase email/password. Your profile is stored in SQLite.</p>
+      </div>
+      <div class="step">
+        <b>Post and interact</b>
+        <p>Create posts, like, comment, save and follow. Every action feeds the algorithm.</p>
+      </div>
+      <div class="step">
+        <b>Tune the weights</b>
+        <p>In Algorithm Studio, drag the three sliders and watch the order change live.</p>
+      </div>
+      <div class="step">
+        <b>Read the analytics</b>
+        <p>Popular posts, engagement leaders and the score distribution, straight from the database.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>RankedFeed Studio — Recommendation-Ranked Social Feed Studio (college mini project).</span>
+    <span>HTML · CSS · Vanilla JS · React · Node.js http · SQLite · Firebase Auth</span>
+  </footer>
+
+</body>
+</html>

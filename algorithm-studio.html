@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algorithm Studio · RankedFeed Studio</title>
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/feed.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="studio">
+
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Recommendation lab</p>
+            <h1>Algorithm Studio</h1>
+            <p>
+              Move a slider and every post is re-scored and re-ranked immediately — no page reload.
+              Each card below shows the three signal scores, their weighted contributions and the final score,
+              so you can explain exactly why a post sits where it does.
+            </p>
+          </div>
+          <a class="btn btn-outline" href="feed.html">Back to feed</a>
+        </div>
+
+        <section class="card card-tight" style="background:linear-gradient(120deg,#eef0ff,#f7f4ff)">
+          <div class="row row-wrap" style="gap:18px">
+            <span class="badge badge-blue">R = 100 × 2^(−t/24h)</span>
+            <span class="badge" style="background:#fef4e6;color:#b45309">E = likes + 2×comments + 3×shares</span>
+            <span class="badge" style="background:#f3ecff;color:#7c3aed">A = follows + earlier likes + comments + saves</span>
+            <span class="badge badge-grey">Weights always total 100%</span>
+          </div>
+        </section>
+
+        <div id="studio-root">
+          <div class="skeleton skeleton-card" style="height:360px"></div>
+        </div>
+      </main>
+
+      <nav class="mobile-nav" id="app-mobile-nav" aria-label="Mobile navigation"></nav>
+    </div>
+  </div>
+
+  <div id="toast-host" class="toast-host"></div>
+
+  <script src="js/vendor/firebase-app-compat.js"></script>
+  <script src="js/vendor/firebase-auth-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/ranking-core.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/algorithm-studio.bundle.js"></script>
+  <script src="js/algorithm.js"></script>
+</body>
+</html>

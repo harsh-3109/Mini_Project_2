@@ -1,0 +1,26 @@
+{
+  "name": "recommendation-ranked-social-feed-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A college mini project that ranks a social feed with Recency, Engagement and Affinity signals.",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "db:init": "node database/seed.js",
+    "db:reset": "node database/seed.js --reset",
+    "build": "esbuild react/AlgorithmStudio.jsx --bundle --format=iife --global-name=AlgorithmStudio --jsx=automatic --outfile=js/algorithm-studio.bundle.js --log-level=warning && esbuild react/RankingChart.jsx --bundle --format=iife --global-name=RankingChart --jsx=automatic --outfile=js/ranking-chart.bundle.js --log-level=warning",
+    "vendor": "node scripts/vendor.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "dotenv": "^16.4.7",
+    "firebase": "^10.14.1",
+    "firebase-admin": "^12.7.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
