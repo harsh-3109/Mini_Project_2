@@ -319,7 +319,7 @@ function initLoginPage() {
     });
   }
 
-  // Demo mode login (no Firebase project yet)
+  // Guest login (local sample accounts)
   if (demoButton) {
     const enterDemo = async (username) => {
       hideError();
@@ -331,7 +331,7 @@ function initLoginPage() {
       } catch (error) {
         showError(AuthKit.friendly(error));
         demoButton.disabled = false;
-        demoButton.innerHTML = 'Continue in demo mode';
+        demoButton.innerHTML = 'Continue as guest';
       }
     };
 

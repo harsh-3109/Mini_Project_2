@@ -46,15 +46,6 @@
 
     <main class="auth-form-panel">
       <div style="width:100%;max-width:430px">
-        <div class="setup-banner" id="firebase-setup-banner">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-          <span>
-            <b>Firebase is not configured yet</b>
-            Demo mode is active so the project still works. Add your project keys in
-            <code>js/firebase-config.js</code> (see README) for real email/password accounts.
-          </span>
-        </div>
-
         <div class="auth-card">
           <h1>Welcome back</h1>
           <p class="subtitle">Sign in to open your ranked feed.</p>
@@ -99,13 +90,13 @@
           <p class="auth-alt">New here? <a href="register.html">Create an account</a></p>
 
           <div class="demo-panel" id="demo-panel" hidden>
-            <h3>Demo mode</h3>
-            <p>No Firebase project yet, so open one of the local sample accounts. These are clearly-labelled demo users stored in SQLite — there are no passwords involved.</p>
+            <h3>Guest access</h3>
+            <p>Open one of the local sample accounts to try the feed. These are stored in SQLite and need no password.</p>
             <div class="field" style="margin-bottom:10px">
-              <label for="demo-username">Demo username</label>
+              <label for="demo-username">Username</label>
               <input class="input" id="demo-username" name="demo-username" value="priya.codes" autocomplete="off">
             </div>
-            <button class="btn btn-outline btn-block" id="demo-submit" type="button">Continue in demo mode</button>
+            <button class="btn btn-outline btn-block" id="demo-submit" type="button">Continue as guest</button>
             <div class="demo-chips" style="margin-top:10px">
               <button class="demo-chip" type="button" data-demo-user="priya.codes">priya.codes</button>
               <button class="demo-chip" type="button" data-demo-user="arjunbuilds">arjunbuilds</button>
