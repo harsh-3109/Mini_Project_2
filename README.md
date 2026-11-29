@@ -503,3 +503,56 @@ Real Firebase sign-in requires your own project and service-account key (step 6)
 7. **Analytics** — totals, leaders, distribution and the three-way order comparison.
 8. **Profile** — edit the bio, show it saved, then open another user's profile and follow.
 9. Resize the window to phone width to show the responsive layout.
+
+
+
+---
+
+## 14. Quality Assurance Contribution & Integration Validation
+
+### Integration Validation
+
+The application contains multiple connected components.
+The following integration areas are important to verify:
+
+- Frontend and backend communication through API requests.
+- Node.js server connectivity with the SQLite database.
+- User authentication and session handling.
+- Communication between the ranking algorithm and feed interface.
+- Saving and loading user ranking preferences.
+
+### Functional Validation
+
+The following features should be checked:
+
+- Login and registration functionality.
+- Post creation, editing and deletion.
+- Like, comment, save and follow operations.
+- Recency, Engagement and Affinity calculations.
+- Dynamic feed re-ranking when slider values change.
+- Dashboard and analytics data consistency.
+
+### Quality Assurance Process
+
+1. Identify the feature or module to be tested.
+2. Define the expected behaviour.
+3. Execute the test and observe the actual result.
+4. Compare actual and expected results.
+5. Record any issue found.
+6. Verify the issue again after a fix.
+
+### Issue Tracking Format
+
+| Test ID | Feature | Issue Description | Status |
+|---|---|---|---|
+| QA-01 | Login | Pending verification | Not Tested |
+| QA-02 | Feed Ranking | Pending verification | Not Tested |
+| QA-03 | Algorithm Sliders | Pending verification | Not Tested |
+| QA-04 | Analytics | Pending verification | Not Tested |
+
+### Quality Goal
+
+The goal of quality assurance is to improve
+application reliability, correct data flow,
+consistent ranking results and a smooth user experience.
+
