@@ -431,9 +431,9 @@ route('GET', /^\/api\/users\/check-username$/, async (req, _user, url) => {
   return { available: !taken, reason: taken ? 'That username is already taken.' : 'Looks good!' };
 });
 
-/** Demo mode only: create / resume a local demo session (no passwords). */
+/** Guest mode only: create / resume a local guest session (no passwords). */
 route('POST', /^\/api\/demo\/session$/, async (req) => {
-  if (!DEMO_MODE) throw httpError(403, 'Demo mode is disabled on this server.');
+  if (!DEMO_MODE) throw httpError(403, 'Guest mode is disabled on this server.');
 
   const body = await readJson(req);
   const username = str(body.username, 24).toLowerCase();
@@ -441,7 +441,7 @@ route('POST', /^\/api\/demo\/session$/, async (req) => {
   if (username) {
     const existing = db.prepare('SELECT * FROM users WHERE username = ?').get(username);
     if (!existing) {
-      throw httpError(404, `No demo account called "${username}". Try priya.codes.`, 'unknown_demo_user');
+      throw httpError(404, `No guest account called "${username}". Try priya.codes.`, 'unknown_guest_user');
     }
     return { token: issueDemoToken(existing.firebase_uid), user: publicUser(existing), demo: true };
   }
@@ -1025,7 +1025,7 @@ server.listen(PORT, HOST, () => {
   console.log(`  Database     : database/project.db`);
   console.log(`  Firebase Auth: ${auth ? 'configured (ID tokens will be verified)' : 'not configured'}`);
   if (!auth && firebaseInitError) console.log(`    -> ${firebaseInitError}`);
-  console.log(`  Demo mode    : ${DEMO_MODE ? 'ON (local demo sessions, no passwords)' : 'OFF'}`);
+  console.log(`  Guest mode   : ${DEMO_MODE ? 'ON (local guest sessions, no passwords)' : 'OFF'}`);
   console.log('');
 });
 
