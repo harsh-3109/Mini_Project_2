@@ -1,7 +1,7 @@
 # Recommendation-Ranked Social Feed Studio
 
-A college mini project that builds a small social feed and then **ranks it with an
-explainable recommendation algorithm** based on three signals:
+A small social feed that is then **ranked with an explainable recommendation
+algorithm** based on three signals:
 
 | Signal | Question it answers | Formula |
 | --- | --- | --- |
@@ -22,8 +22,8 @@ breakdown of every post visible — so you can explain *exactly* why a post is o
 
 - **Public landing page** explaining the three signals with a live worked example.
 - **Authentication** with Firebase Authentication (register, login, logout, forgot
-  password, persistent sessions) — plus a clearly-labelled **demo mode** so the app can
-  be demonstrated before a Firebase project exists.
+  password, persistent sessions) — plus a **guest mode** so the app can be tried
+  before a Firebase project exists.
 - **Dashboard** with real numbers from SQLite: your posts, likes received, comments
   received, followers, following, recent posts and quick navigation.
 - **Ranked feed** with post creation, editing, deletion, likes, comments, saves,
@@ -38,7 +38,7 @@ breakdown of every post visible — so you can explain *exactly* why a post is o
   affinity leaders.
 - **Profile** page with avatar, name, username, bio, stats, own posts and profile editing.
 
-Nothing on the site is hardcoded demo data in the UI: every number is read from SQLite.
+Nothing on the site is hardcoded sample data in the UI: every number is read from SQLite.
 
 ---
 
@@ -69,7 +69,7 @@ offline. If you edit a `.jsx` file, rebuild with `npm run build`.
 ```
 Mini_Project2/
 ├── index.html                 Public landing page (explains R, E, A)
-├── login.html                 Login + forgot-password + demo sign-in
+├── login.html                 Login + forgot-password + guest sign-in
 ├── register.html              Registration
 ├── dashboard.html             Private dashboard
 ├── feed.html                  Ranked social feed
@@ -86,7 +86,7 @@ Mini_Project2/
 │
 ├── js/
 │   ├── firebase-config.js     ← paste your Firebase web config here
-│   ├── auth.js                Firebase auth + demo session handling + page guards
+│   ├── auth.js                Firebase auth + guest session handling + page guards
 │   ├── api.js                 fetch wrapper + shared UI helpers (shell, toasts…)
 │   ├── ranking-core.js        THE algorithm (used by the browser AND the server)
 │   ├── feed.js                Feed page logic
@@ -136,10 +136,10 @@ npm -v
 
 ---
 
-## 5. Quick start (demo mode — 2 minutes)
+## 5. Quick start (guest mode — 2 minutes)
 
-Demo mode is the **default** when `js/firebase-config.js` has no `apiKey`. It lets you
-sign in as a seeded sample account so the feed and the algorithm can be demonstrated
+Guest mode is the **default** when `js/firebase-config.js` has no `apiKey`. It lets you
+sign in as a seeded sample account so the feed and the algorithm can be tried
 without any Firebase project. It is labelled in the UI, and no passwords are stored.
 
 Open the project folder in VS Code (`File → Open Folder…`), then run:
@@ -159,13 +159,13 @@ You should see:
   Database     : database/project.db
   Firebase Auth: not configured
     -> Service account key not found (server\serviceAccountKey.json). Firebase accounts cannot be verified yet.
-  Demo mode    : ON (local demo sessions, no passwords)
+  Guest mode   : ON (local guest sessions, no passwords)
 ```
 
 Open <http://127.0.0.1:3000> in your browser and click **Sign in**. Because Firebase is not
-configured yet, a **Demo mode** panel appears below the sign-in form.
+configured yet, a **Guest access** panel appears below the sign-in form.
 
-### Demo accounts (seeded in SQLite)
+### Sample accounts (seeded in SQLite)
 
 | Username | Name |
 | --- | --- |
@@ -175,12 +175,12 @@ configured yet, a **Demo mode** panel appears below the sign-in form.
 | `devops.dev` | Dev Patel |
 | `neha.notes` | Neha Rao |
 
-On the login page, click a username chip in the **Demo mode** panel (or type one into the
-field) and press **Continue in demo mode**. The registration form also works in demo mode:
+On the login page, click a username chip in the **Guest access** panel (or type one into the
+field) and press **Continue as guest**. The registration form also works in guest mode:
 no password is stored, and the username you choose is written to SQLite.
 
-**What demo mode does NOT do:** it does not create Firebase accounts or verify ID tokens.
-It exists so the college demonstration never fails because of a missing cloud project.
+**What guest mode does NOT do:** it does not create Firebase accounts or verify ID tokens.
+It exists so the project can be tried without a cloud project.
 The server still signs the demo session itself (HMAC, stored in `database/.demo-secret`),
 so a browser can never claim to be another user.
 
@@ -395,7 +395,7 @@ demo token) and derive the user from that token.
 
 | Method | Route | Purpose |
 | --- | --- | --- |
-| GET | `/api/health` | Server status, Firebase configured?, demo mode? |
+| GET | `/api/health` | Server status and whether Firebase is configured |
 | GET | `/api/config` | Public runtime config for the frontend |
 | GET | `/api/users/check-username?username=` | Live username availability |
 | POST | `/api/demo/session` | Demo login (only while Firebase is not configured) |
@@ -460,13 +460,13 @@ Real Firebase sign-in requires your own project and service-account key (step 6)
 | --- | --- |
 | `EADDRINUSE` on start | Another process uses port 3000. Change `PORT` in `.env` or stop the other app. |
 | `better-sqlite3` install error | Use Node 18+ (check with `node -v`). On Windows, install the "Desktop development with C++" workload from Visual Studio Build Tools, then `npm install` again. |
-| `Service account key not found` | Expected until you add `server/serviceAccountKey.json`; login falls back to demo mode. |
+| `Service account key not found` | Expected until you add `server/serviceAccountKey.json`; login falls back to guest mode. |
 | `auth_not_configured` on login | The web config is filled in but the server key is missing — do step 6.4. |
 | "Firebase is not configured yet" banner | Fill in `js/firebase-config.js` (step 6.3) and refresh. |
-| Login page still offers demo mode | Set `DEMO_MODE=false` in `.env` and restart. |
+| Login page still offers guest access | Set `DEMO_MODE=false` in `.env` and restart. |
 | Database looks empty | `npm run db:init` (creates + seeds). `npm run db:reset` wipes and reseeds. |
 | Edited a `.jsx` file but nothing changed | `npm run build`, then refresh (hard-refresh with `Ctrl + F5`). |
-| Forgot-password email never arrives | Check spam; it needs a real Firebase project (demo mode has no email sending). |
+| Forgot-password email never arrives | Check spam; it needs a real Firebase project (guest mode has no email sending). |
 
 ---
 

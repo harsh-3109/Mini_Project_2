@@ -2,7 +2,7 @@
   "name": "recommendation-ranked-social-feed-studio",
   "version": "1.0.0",
   "private": true,
-  "description": "A college mini project that ranks a social feed with Recency, Engagement and Affinity signals.",
+  "description": "A social feed ranked with Recency, Engagement and Affinity signals.",
   "type": "commonjs",
   "scripts": {
     "start": "node server/server.js",

@@ -371,6 +371,13 @@ function initRegisterPage() {
     if (AuthKit.isDemo()) {
       if (setupBanner) setupBanner.classList.add('show');
       if (demoPanel) demoPanel.hidden = false;
+      // Passwords are not used in guest mode, so hide those fields.
+      [form.password, form.confirm_password].forEach((input) => {
+        if (!input) return;
+        const field = input.closest('.field');
+        if (field) field.hidden = true;
+        input.required = false;
+      });
     }
     if (await AuthKit.isSignedIn()) window.location.replace('dashboard.html');
   });
@@ -410,8 +417,10 @@ function initRegisterPage() {
       return showError('Username must be 3-24 characters: letters, numbers, dots or underscores.');
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showError('Please enter a valid email address.');
-    if (password.length < 6) return showError('Password must be at least 6 characters long.');
-    if (password !== confirm) return showError('The two passwords do not match.');
+    if (!AuthKit.isDemo()) {
+      if (password.length < 6) return showError('Password must be at least 6 characters long.');
+      if (password !== confirm) return showError('The two passwords do not match.');
+    }
 
     submitButton.disabled = true;
     const original = submitButton.innerHTML;
@@ -423,7 +432,7 @@ function initRegisterPage() {
       if (!availability.available) throw new Error(availability.reason);
 
       if (AuthKit.isDemo()) {
-        // Demo mode: no Firebase project, so a local session is created and the
+        // Guest mode: no Firebase project, so a local session is created and the
         // username chosen in this form is applied to the SQLite profile.
         await AuthKit.demoSignIn({ full_name: fullName });
         await API.patch('/api/me', { username, full_name: fullName });
